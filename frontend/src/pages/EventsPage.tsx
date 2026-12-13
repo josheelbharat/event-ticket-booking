@@ -1,4 +1,5 @@
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import BookDialog from '../components/BookDialog';
 import TicketCard from '../components/TicketCard';
@@ -134,6 +135,10 @@ export default function EventsPage() {
         {lastBooking && (
           <Notice tone="success">
             Booked {lastBooking.tickets} {plural(lastBooking.tickets, 'ticket')} for {lastBooking.name}.
+            {' '}
+            <Link to="/bookings" className="font-semibold underline">
+              View my bookings
+            </Link>
           </Notice>
         )}
         {error && <Notice tone="error">{error}</Notice>}
