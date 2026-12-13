@@ -142,4 +142,8 @@ The code was written with AI assistance and then arranged into this commit order
 - It ran both test suites at every commit to confirm the red and green results, and ran the finished app end to end with a real MongoDB while checking the screens.
 - It also wrote the step-by-step guide I used for the free deployment on MongoDB Atlas, Render and Vercel.
 
-**My reflection:** _WRITE THIS YOURSELF before you submit: what the AI sped up, what you read, checked or changed, what you learned from the code, and what you would do differently._
+**My reflection:** Using Claude turned this assessment from a build task into a review task. I gave it the brief and my constraints (a complete full-stack app, built test-first, deployable for free without using the terminal), and it produced the whole API, the React app, the tests and the CI setup in one session. That made a project of this size possible in the time available, and it ran both test suites at every commit, which gave a verified red/green record.
+
+The cost is that I did not write this code line by line, so any understanding I have of it comes from reading it afterwards rather than from building it. The commit history was also arranged after the code existed, which is why the timestamps are close together. I have said that plainly in this README instead of presenting it as an organic TDD journey. The limit of AI help here is that passing tests show the code does what the tests say, not that I understand why it works.
+
+If I did this again, I would write the tests for each feature myself first, use Claude for the implementation, and read every generated file before committing it.
