@@ -1,9 +1,3 @@
 # AI chat history
 
-All AI chat sessions used for this assessment, unedited.
-
-| Tool | Session |
-| --- | --- |
-| Claude (claude.ai) | PASTE-YOUR-CLAUDE-SHARE-LINK-HERE |
-
-If you used any other AI tool, add a row (or its exported file) here.
+https://claude.ai/share/26610db6-c4bb-4b6f-a949-f213a0232d84
