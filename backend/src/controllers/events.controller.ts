@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import * as eventService from '../services/event.service';
 import { createEventSchema, updateEventSchema } from '../validators/event.schemas';
+import { searchEventsSchema } from '../validators/event.schemas';
 
 type WithId = Request<{ id: string }>;
 
@@ -21,4 +22,9 @@ export async function update(req: WithId, res: Response): Promise<void> {
 export async function remove(req: WithId, res: Response): Promise<void> {
   await eventService.deleteEvent(req.params.id);
   res.status(204).send();
+}
+
+export async function search(req: Request, res: Response): Promise<void> {
+  const filters = searchEventsSchema.parse(req.query);
+  res.json(await eventService.searchEvents(filters));
 }

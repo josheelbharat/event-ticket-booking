@@ -8,6 +8,7 @@ export const eventsRouter = Router();
 eventsRouter.use(authenticate);
 
 eventsRouter.get('/', events.listUpcoming);
+eventsRouter.get('/search', events.search);
 eventsRouter.post('/', requireAdmin, events.create);
 eventsRouter.put('/:id', requireAdmin, events.update);
 eventsRouter.delete('/:id', requireAdmin, events.remove);

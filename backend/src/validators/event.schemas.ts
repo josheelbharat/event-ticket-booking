@@ -34,3 +34,37 @@ export const updateEventSchema = z
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+
+// Query strings arrive as text, and empty inputs arrive as "", so both are normalised here.
+const emptyToUndefined = (value: unknown) => (value === '' ? undefined : value);
+const optionalText = z.preprocess(emptyToUndefined, z.string().trim().optional());
+const optionalDate = z.preprocess(
+  emptyToUndefined,
+  z.coerce.date({ errorMap: () => ({ message: 'Enter a valid date' }) }).optional(),
+);
+const optionalPrice = z.preprocess(
+  emptyToUndefined,
+  z.coerce
+    .number({ invalid_type_error: 'Price must be a number' })
+    .nonnegative('Price cannot be negative')
+    .optional(),
+);
+
+export const searchEventsSchema = z
+  .object({
+    name: optionalText,
+    venue: optionalText,
+    category: z.preprocess(emptyToUndefined, category.optional()),
+    from: optionalDate,
+    to: optionalDate,
+    minPrice: optionalPrice,
+    maxPrice: optionalPrice,
+  })
+  .refine((f) => f.minPrice === undefined || f.maxPrice === undefined || f.minPrice <= f.maxPrice, {
+    message: 'Minimum price cannot be more than maximum price',
+  })
+  .refine((f) => !f.from || !f.to || f.from <= f.to, {
+    message: 'Start date must be before end date',
+  });
+
+export type SearchEventsInput = z.infer<typeof searchEventsSchema>;
