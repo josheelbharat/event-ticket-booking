@@ -21,6 +21,11 @@ export default function Layout() {
             <NavLink to="/bookings" className={navLinkClass}>
               My bookings
             </NavLink>
+            {user?.role === 'admin' && (
+              <NavLink to="/admin" className={navLinkClass}>
+                Admin
+              </NavLink>
+            )}
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm sm:ml-0">
             <span className="text-muted">{user?.name}</span>
