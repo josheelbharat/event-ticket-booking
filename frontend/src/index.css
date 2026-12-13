@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Colour tokens. The app follows the device's light or dark setting. */
+:root {
+  --ink: #1e1b3a;
+  --muted: #5b5d7e;
+  --paper: #eceef6;
+  --card: #ffffff;
+  --line: #d3d6e6;
+  --brand: #3d3fd1;
+  --brand-ink: #ffffff;
+  --danger: #b42318;
+  --success: #1f7a4a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ecebff;
+    --muted: #a4a6c8;
+    --paper: #13122a;
+    --card: #1e1d3b;
+    --line: #34345c;
+    --brand: #9a9cff;
+    --brand-ink: #13122a;
+    --danger: #ff8a80;
+    --success: #6fd39a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  /* One colour per category, used on the ticket stubs */
+  --color-concert: #7b3fe4;
+  --color-conference: #0b7380;
+  --color-sports: #23804a;
+  --color-theatre: #b93d0c;
+  --color-other: #556070;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The two half-circle notches where a ticket stub tears off */
+.ticket-stub {
+  position: relative;
+}
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--paper);
+}
+.ticket-stub::before {
+  top: -10px;
+}
+.ticket-stub::after {
+  bottom: -10px;
+}
+
+dialog::backdrop {
+  background: rgb(20 18 45 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
