@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import * as eventService from '../services/event.service';
+import { addSeatsSchema } from '../validators/booking.schemas';
 import { createEventSchema, updateEventSchema } from '../validators/event.schemas';
 import { searchEventsSchema } from '../validators/event.schemas';
 
@@ -27,4 +28,9 @@ export async function remove(req: WithId, res: Response): Promise<void> {
 export async function search(req: Request, res: Response): Promise<void> {
   const filters = searchEventsSchema.parse(req.query);
   res.json(await eventService.searchEvents(filters));
+}
+
+export async function addSeats(req: WithId, res: Response): Promise<void> {
+  const { seats } = addSeatsSchema.parse(req.body);
+  res.json(await eventService.addSeats(req.params.id, seats));
 }

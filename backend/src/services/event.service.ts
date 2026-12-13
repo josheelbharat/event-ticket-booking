@@ -67,3 +67,13 @@ export async function searchEvents(filters: SearchEventsInput): Promise<EventDoc
 
   return EventModel.find(query).sort({ dateTime: 1 });
 }
+
+export async function addSeats(id: string, seats: number): Promise<EventDocument> {
+  const event = isValidObjectId(id)
+    ? await EventModel.findByIdAndUpdate(id, { $inc: { seatsAvailable: seats } }, { new: true })
+    : null;
+  if (!event) {
+    throw new AppError(404, 'Event not found');
+  }
+  return event;
+}
