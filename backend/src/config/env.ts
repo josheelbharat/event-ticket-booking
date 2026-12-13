@@ -21,4 +21,7 @@ export const env = {
     .split(',')
     .map((url) => url.trim().replace(/\/$/, ''))
     .filter(Boolean),
+  adminName: process.env.ADMIN_NAME ?? 'Admin',
+  adminEmail: process.env.ADMIN_EMAIL ?? '',
+  adminPassword: process.env.ADMIN_PASSWORD ?? '',
 };
