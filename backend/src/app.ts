@@ -3,6 +3,7 @@ import express from 'express';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { authRouter } from './routes/auth.routes';
+import { bookingsRouter } from './routes/bookings.routes';
 import { eventsRouter } from './routes/events.routes';
 
 /** Builds the Express app without starting a server, so tests can use it directly. */
@@ -19,6 +20,7 @@ export function createApp() {
   // Feature routes are mounted here.
   app.use('/api/auth', authRouter);
   app.use('/api/events', eventsRouter);
+  app.use('/api/bookings', bookingsRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ message: 'Route not found' });

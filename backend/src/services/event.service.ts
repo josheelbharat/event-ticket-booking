@@ -1,4 +1,5 @@
 import { isValidObjectId } from 'mongoose';
+import { BookingModel } from '../models/Booking';
 import { EventDocument, EventModel } from '../models/Event';
 import { AppError } from '../utils/AppError';
 import { escapeRegex } from '../utils/escapeRegex';
@@ -44,6 +45,12 @@ export async function updateEvent(id: string, input: UpdateEventInput): Promise<
 export async function deleteEvent(id: string): Promise<void> {
   const event = await findEventOrThrow(id);
   await event.deleteOne();
+
+  // Tickets for a deleted event can no longer be used, so those bookings are cancelled.
+  await BookingModel.updateMany(
+    { event: event._id, status: 'confirmed' },
+    { status: 'cancelled', cancelledAt: new Date() },
+  );
 }
 
 /** Searches upcoming events. Text filters are partial and case-insensitive. */

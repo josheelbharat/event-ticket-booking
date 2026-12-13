@@ -18,3 +18,11 @@ export async function book(req: WithId, res: Response): Promise<void> {
   const booking = await bookingService.bookTickets(currentUser(req).userId, req.params.id, tickets);
   res.status(201).json(booking);
 }
+
+export async function listMine(req: Request, res: Response): Promise<void> {
+  res.json(await bookingService.listUserBookings(currentUser(req).userId));
+}
+
+export async function cancel(req: WithId, res: Response): Promise<void> {
+  res.json(await bookingService.cancelBooking(currentUser(req).userId, req.params.id));
+}
