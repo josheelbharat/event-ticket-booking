@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext';
 import Layout from './components/Layout';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
+import EventsPage from './pages/EventsPage';
 
 /** Sends logged-out visitors to the login page, then back where they were heading. */
 function RequireAuth() {
@@ -18,7 +19,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route element={<RequireAuth />}>
-        <Route path="/" element={<p className="text-muted">You’re logged in. Events are coming next.</p>} />
+        <Route path="/" element={<EventsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
