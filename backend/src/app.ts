@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
+import { authRouter } from './routes/auth.routes';
 
 /** Builds the Express app without starting a server, so tests can use it directly. */
 export function createApp() {
@@ -15,6 +16,7 @@ export function createApp() {
   });
 
   // Feature routes are mounted here.
+  app.use('/api/auth', authRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ message: 'Route not found' });
